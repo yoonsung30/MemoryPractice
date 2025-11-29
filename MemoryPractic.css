@@ -1,0 +1,93 @@
+.container{
+    width: 1000px;
+    height: 500px;
+    margin: auto;
+    text-align: center;
+    
+}
+h4{
+    text-align: center;
+}
+.random-box{
+    margin-top: 50px;
+    display: flex; 
+    gap: 10px;
+
+}
+.value-box{
+    margin-top: 50px;
+    display: flex; 
+    gap: 10px;
+}
+.random-box div{
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    border: solid black 1px;
+    align-items: center;
+    background-color: rgb(243, 138, 138);
+    
+}
+.random-box div:hover {
+    cursor: pointer;
+    background-color: rgb(129, 129, 243);
+
+}
+.value-box div{
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    border: solid black 1px;
+    align-items: center;
+
+}
+.answer-box{
+    margin-top: 50px;
+    display: flex; 
+    gap: 10px;
+    visibility: hidden;
+}
+.show-box{
+    margin-top: 50px;
+    display: flex; 
+    gap: 10px;
+    visibility: visible;
+}
+
+
+.answer-box div{
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    border: solid black 1px;
+    align-items: center;
+    background-color: rgb(6, 126, 255);
+
+
+}
+.btu{
+    margin: 40px;
+    width: 100px;
+    height: 50px;
+    border-radius: 15px;
+    border: none;
+
+}
+.answer-btu{
+  margin-top: 15px;
+  float: right;
+
+}
+.btu:hover {
+background-color: rgb(7, 201, 255);
+cursor: pointer;
+
+}
+.btu2:hover {
+background-color: rgb(246, 55, 55);
+cursor: pointer;
+
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="MemoryPractic.css">
+    <title>집중력 기억력 언어훈련</title>
+</head>
+<body>
+    
+    <div class="container">
+        <div><h4>아래 숫자들을 순서대로 다시 나열해 주세요.</h4></div>
+        <div class="random-box" id="random-box">
+            <div id="key1"></div>
+            <div id="key2"></div>
+            <Div id="key3"></Div>
+            <div id="key4"></div>
+            <div id="key5"></div> 
+            <div id="key6"></div>
+            <div id="key7"></div>
+            <Div id="key8"></Div>
+            <div id="key9"></div>
+            <div id="key10"></div>          
+            <div id="key11"></div>
+            <div id="key12"></div>
+            <Div id="key13"></Div>
+            <div id="key14"></div>
+            <div id="key15"></div>          
+            <div id="key16"></div>
+            <div id="key17"></div>
+            <Div id="key18"></Div>
+            <div id="key19"></div>
+            <div id="key20"></div>                  
+            
+        </div>
+        <div class="value-box">
+            <div id="value1"></div>
+            <div id="value2"></div>
+            <Div id="value3"></Div>
+            <div id="value4"></div>
+            <div id="value5"></div> 
+            <div id="value6"></div>
+            <div id="value7"></div>
+            <Div id="value8"></Div>
+            <div id="value9"></div>
+            <div id="value10"></div>          
+            <div id="value11"></div>
+            <div id="value12"></div>
+            <Div id="value13"></Div>
+            <div id="value14"></div>
+            <div id="value15"></div>          
+            <div id="value16"></div>
+            <div id="value17"></div>
+            <Div id="value18"></Div>
+            <div id="value19"></div>
+            <div id="value20"></div>                  
+        </div>
+        
+        <button class="answer-btu" id="anbtu">정답보기</button>
+        
+        <div class="answer-box" id="answer-box">
+            <div id="answer1"></div>
+            <div id="answer2"></div>
+            <Div id="answer3"></Div>
+            <div id="answer4"></div>
+            <div id="answer5"></div> 
+            <div id="answer6"></div>
+            <div id="answer7"></div>
+            <Div id="answer8"></Div>
+            <div id="answer9"></div>
+            <div id="answer10"></div>          
+            <div id="answer11"></div>
+            <div id="answer12"></div>
+            <Div id="answer13"></Div>
+            <div id="answer14"></div>
+            <div id="answer15"></div>          
+            <div id="answer16"></div>
+            <div id="answer17"></div>
+            <Div id="answer18"></Div>
+            <div id="answer19"></div>
+            <div id="answer20"></div>                  
+        </div>
+        
+        <button class="btu" id="btu">제출하기</button>
+         <button class="btu btu2" id="btu2">정정</button>
+        </div>
+
+
+    </div>
+
+    <script>
+        var score = 100;
+        var wrongcount = 0;
+        var count = 1 ;
+        var random_arr = [];
+        var value_arr =[]; 
+        var result_arr = [];
+        const pool = [];
+        for (let i = 1; i <= 20; i++) {
+         pool.push(i);
+            }
+        for (let i = 0; i < 20; i++) {
+           const index = Math.floor(Math.random() * pool.length);
+            random_arr.push(pool[index]);
+                 pool.splice(index, 1); 
+            }
+            
+        
+    
+        result_arr = [...random_arr].sort((a, b) => a - b);
+        console.log(result_arr)
+        for(let i=0 ; i < 20 ; i ++ ){
+        document.querySelector(`#key${i+1}`).textContent = random_arr[i]
+        }
+        
+        for(let i=0 ; i < random_arr.length ; i++){
+
+        document.querySelector(`#key${i+1}`).addEventListener("click",function(){
+        document.querySelector(`#value${count}`).textContent = this.textContent
+        value_arr.push(Number(this.textContent))
+        count ++;
+        })}
+     
+
+       document.querySelector("#btu").addEventListener("click",function(){
+            if(value_arr.length == random_arr.length){
+             if(JSON.stringify(value_arr) == JSON.stringify(result_arr)) {
+                alert("100점 입니다.")
+             }
+             else{
+                for (let i = 0; i < random_arr.length; i++) {
+                    if (value_arr[i] !== result_arr[i]) {
+
+                        wrongcount++;
+                        }
+                }
+                
+                score = (20 - wrongcount ) * 5;
+                alert(score + "점입니다.");
+             }
+             
+            }else{
+                alert("문제를 끝까지 푸세요")
+            }
+        }
+       )
+        for(let i=0;i<result_arr.length;i++){
+        document.querySelector(`#answer${i+1}`).textContent = result_arr[i] 
+        }
+        
+        document.querySelector("#anbtu").addEventListener("click",function(){
+            document.querySelector("#answer-box").classList.toggle("show-box")
+
+        })
+
+        document.querySelector("#btu2").addEventListener("click",function(){
+        if(value_arr.length - 1 > 0 ){
+        value_arr[value_arr.length - 1] = null;
+        document.querySelector(`#value${count-1}`).textContent = null;
+        count --;
+        }
+       })
+
+    </script>
+</body>
+</html>
